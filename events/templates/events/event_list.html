@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Calendar</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #0f2027, #203a43, #2c5364); /* blue-gray-black */
+            color: white;
+        }
+        .event {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            margin: 10px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Upcoming Events</h1>
+    {% for event in events %}
+    <div class="event">
+        <h2>{{ event.title }}</h2>
+        <p>{{ event.description }}</p>
+        <p>{{ event.date }} {% if event.time %} at {{ event.time }}{% endif %}</p>
+        <p>{{ event.location }}</p>
+    </div>
+    {% empty %}
+    <p>No events found.</p>
+    {% endfor %}
+</body>
+</html>
